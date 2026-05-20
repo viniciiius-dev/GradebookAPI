@@ -2,10 +2,7 @@ package com.viniciiiusdev.gradebookapi.controller;
 
 import com.viniciiiusdev.gradebookapi.database.Grade;
 import com.viniciiiusdev.gradebookapi.database.Student;
-import com.viniciiiusdev.gradebookapi.service.GradeService;
-import com.viniciiiusdev.gradebookapi.service.StudentService;
-import com.viniciiiusdev.gradebookapi.service.UpdateEmailRecord;
-import com.viniciiiusdev.gradebookapi.service.UpdateNameRecord;
+import com.viniciiiusdev.gradebookapi.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,14 +44,17 @@ public class StudentController {
         studentService.updateStudentEmail(request.email(), id);
     }
     // GRADES SECTION
-    @GetMapping("/grades/{id}")
-    public List<Grade> getGradeById(@PathVariable Long id){
-        return gradeService.getGrade(id);
+    @GetMapping("/grades/{studentid}")
+    public List<Grade> getGradeById(@PathVariable Long studentid){
+        return gradeService.getGrade(studentid);
     }
     @PostMapping("/grades/add")
-    public Grade addGrade(@RequestBody Grade grade){
+    public void addGrade(@RequestBody Grade grade){
         gradeService.addGrade(grade);
-        return grade;
+    }
+    @PatchMapping("/grades/{gradeId}")
+    public void modifyGrade(@PathVariable Long gradeId, @RequestBody GradeIdRecord request){
+        gradeService.modifyGrade(gradeId, request.newScore());
     }
 }
 
