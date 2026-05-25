@@ -1,0 +1,1 @@
+INSERT INTO subject (subject_name) VALUES ('Matematica')

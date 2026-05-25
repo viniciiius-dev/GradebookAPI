@@ -16,7 +16,7 @@ public class Grade {
 
     public Grade(){}
 
-    public Grade(Long id, String subject, double score){
+    public Grade(Long id, String subject, Double score){
         this.id = id;
         this.subject = subject;
         this.score = score;
@@ -33,6 +33,9 @@ public class Grade {
     public long getStudentIdForJson(){
         return (student != null) ? student.getid() : null;
     }
+    @ManyToOne
+    @JoinColumn(name="subjectName")
+    private Subject subjectEntity;
 
     public Long getId(){return id;}
     public double getScore(){return score;}
@@ -45,4 +48,6 @@ public class Grade {
 
     public Student getStudent(){return this.student;}
     public void setStudent(Student student){this.student = student;}
+
+
 }
