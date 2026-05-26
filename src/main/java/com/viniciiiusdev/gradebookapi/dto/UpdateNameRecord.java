@@ -1,4 +1,4 @@
-package com.viniciiiusdev.gradebookapi.service;
+package com.viniciiiusdev.gradebookapi.dto;
 
 public record UpdateNameRecord(String name) {
 }

@@ -1,9 +1,13 @@
 package com.viniciiiusdev.gradebookapi.controller;
 
-import com.viniciiiusdev.gradebookapi.database.Grade;
-import com.viniciiiusdev.gradebookapi.database.Student;
+import com.viniciiiusdev.gradebookapi.dto.GradeNewScoreRecord;
+import com.viniciiiusdev.gradebookapi.dto.GradeRecord;
+import com.viniciiiusdev.gradebookapi.dto.UpdateEmailRecord;
+import com.viniciiiusdev.gradebookapi.dto.UpdateNameRecord;
+import com.viniciiiusdev.gradebookapi.entity.Grade;
+import com.viniciiiusdev.gradebookapi.entity.Student;
 import com.viniciiiusdev.gradebookapi.service.*;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,10 +15,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/student")
 public class StudentController {
-    @Autowired
-    StudentService studentService;
-    @Autowired
-    GradeService gradeService;
+    private final StudentService studentService;
+    private final GradeService gradeService;
+    public StudentController(StudentService studentService, GradeService gradeService){
+        this.studentService = studentService;
+        this.gradeService = gradeService;
+    }
 
     @GetMapping
     public List<Student> fetchStudents(){
@@ -31,29 +37,29 @@ public class StudentController {
     }
 
     @PostMapping
-    public Student addStudent(@RequestBody Student student){
+    public Student addStudent(@Valid @RequestBody Student student){
         return studentService.saveStudent(student);
     }
 
     @PatchMapping("/{id}/name")
-    public void updateStudentNameById(@PathVariable Long id, @RequestBody UpdateNameRecord request){
+    public void updateStudentNameById(@PathVariable Long id, @Valid @RequestBody UpdateNameRecord request){
         studentService.updateStudentName(request.name(), id);
     }
     @PatchMapping("/{id}/email")
-    public void updateStudentEmailById(@PathVariable Long id, @RequestBody UpdateEmailRecord request){
+    public void updateStudentEmailById(@PathVariable Long id, @Valid @RequestBody UpdateEmailRecord request){
         studentService.updateStudentEmail(request.email(), id);
     }
     // GRADES SECTION
-    @GetMapping("/grades/{studentid}")
-    public List<Grade> getGradeById(@PathVariable Long studentid){
-        return gradeService.getGrade(studentid);
+    @GetMapping("/{studentId}/grade")
+    public List<Grade> getGradeById(@PathVariable Long studentId){
+        return gradeService.getGrade(studentId);
     }
-    @PostMapping("/grades/add")
-    public void addGrade(@RequestBody Grade grade){
-        gradeService.addGrade(grade);
+    @PostMapping("/grade")
+    public Grade addGrade(@RequestBody GradeRecord grade){
+        return gradeService.addGrade(grade);
     }
-    @PatchMapping("/grades/{gradeId}")
-    public void modifyGrade(@PathVariable Long gradeId, @RequestBody GradeIdRecord request){
+    @PatchMapping("/{gradeId}/grade")
+    public void modifyGrade(@PathVariable Long gradeId, @RequestBody GradeNewScoreRecord request){
         gradeService.modifyGrade(gradeId, request.newScore());
     }
 }

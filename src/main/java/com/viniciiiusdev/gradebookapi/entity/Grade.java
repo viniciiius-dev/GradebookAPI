@@ -1,4 +1,4 @@
-package com.viniciiiusdev.gradebookapi.database;
+package com.viniciiiusdev.gradebookapi.entity;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -6,21 +6,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "grades")
+@Table(name = "grade", uniqueConstraints = { @UniqueConstraint(columnNames = {"subject_id", "studentid"})})
 public class Grade {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String subject;
+
+    @Transient
+    private Long subjectid;
+
     private double score;
 
     public Grade(){}
 
-    public Grade(Long id, String subject, Double score){
-        this.id = id;
-        this.subject = subject;
-        this.score = score;
-    }
     @ManyToOne
     @JoinColumn(name = "studentid", nullable = false)
     @JsonIgnore
@@ -29,25 +27,40 @@ public class Grade {
     @Transient
     private Long studentid;
 
+    public Grade(Long subjectid, Double score, Long studentid){
+        this.subjectid = subjectid;
+        this.score = score;
+        this.studentid = studentid;
+    }
     @JsonProperty("studentid")
     public long getStudentIdForJson(){
-        return (student != null) ? student.getid() : null;
+        return (student != null) ? student.getId() : null;
     }
+
     @ManyToOne
-    @JoinColumn(name="subjectName")
+    @JoinColumn(name="subject_id")
     private Subject subjectEntity;
 
+    public void setSubjectEntity(Subject subjectEntity){
+        this.subjectEntity = subjectEntity;
+    }
+    public Subject getSubjectEntity(){
+        return this.subjectEntity;
+    }
+
     public Long getId(){return id;}
+
     public double getScore(){return score;}
-    public String getSubject(){return subject;}
-    public void setSubject(String newSubject){subject = newSubject;}
     public void setScore(double newScore){score = newScore;}
 
     public Long getStudentid(){return studentid;}
     public void setStudentid(Long id){studentid = id;}
 
-    public Student getStudent(){return this.student;}
+    public Student getStudent(){return student;}
     public void setStudent(Student student){this.student = student;}
+    @JsonIgnore
+    public Long getSubjectid(){return subjectid;}
+    public void setSubjectid(Long subjectid){this.subjectid = subjectid;}
 
 
 }

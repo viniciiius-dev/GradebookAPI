@@ -1,1 +1,12 @@
-INSERT INTO subject (subject_name) VALUES ('Matematica')
+INSERT INTO subject (subject_name) VALUES ('Artes') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Educação Física') ON CONFLICT  (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Filosofia') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Sociologia') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Inglês') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Física') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Química') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Biologia') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Geografia') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('História') ON CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Língua Portuguesa') ON  CONFLICT (subject_name) DO NOTHING;
+INSERT INTO subject (subject_name) VALUES ('Matemática') ON  CONFLICT (subject_name) DO NOTHING;

@@ -1,6 +1,6 @@
 package com.viniciiiusdev.gradebookapi.controller;
 
-import com.viniciiiusdev.gradebookapi.database.Subject;
+import com.viniciiiusdev.gradebookapi.entity.Subject;
 import com.viniciiiusdev.gradebookapi.service.SubjectService;
 import org.springframework.web.bind.annotation.*;
 
