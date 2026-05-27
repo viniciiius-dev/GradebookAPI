@@ -1,5 +1,6 @@
 package com.viniciiiusdev.gradebookapi.service.implementation;
 
+import com.viniciiiusdev.gradebookapi.dto.StudentRecord;
 import com.viniciiiusdev.gradebookapi.entity.Student;
 import com.viniciiiusdev.gradebookapi.repository.StudentRepository;
 import com.viniciiiusdev.gradebookapi.service.StudentService;
@@ -15,13 +16,8 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public Student saveStudent(Student student) {
-        if ((student.getName() == null) || (student.getName().isBlank())){
-            throw new IllegalArgumentException("Name cannot be null or blank");
-        }
-        if ((student.getEmail() == null) || (student.getEmail().isBlank())){
-            throw new IllegalArgumentException("Email cannot be null or blank");
-        }
+    public Student saveStudent(StudentRecord request) {
+        Student student = new Student(request.name(), request.email());
         return studentRepository.saveAndFlush(student);
     }
 
